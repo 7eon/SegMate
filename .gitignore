@@ -1,0 +1,24 @@
+# 依赖（别人 npm install 重新生成，切勿提交）
+node_modules/
+
+# 构建产物（别人 npm run build 重新生成）
+dist/
+dist-ssr/
+
+# 示例数据（本地保留，已备份；不进仓库）
+test-data/
+
+# 日志 / 临时调试脚本（非程序必需）
+*.log
+debug.mjs
+debug2.mjs
+verify.mjs
+verify_interactions.mjs
+verify4d.mjs
+
+# 系统 / 编辑器
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.tsbuildinfo
