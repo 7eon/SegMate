@@ -1,12 +1,12 @@
-# SegMate · MRI 阅片平台原型 v0
+# SegMate · MRI 阅片平台原型 v0.1
 
-轻量网页端 MRI 阅片原型（基于框架文档 `MRI阅片平台框架与计划.md` 的技术栈）：
-**React + Vite + cornerstone3D**。
+轻量网页端 MRI 阅片原型，基于 **React + Vite + cornerstone3D**。支持程序合成的演示体数据，
+也支持导入真实 **DICOM Series** 与 **NIfTI** 文件进行阅片。
+后续将加入AI辅助的勾画，和勾画结果更丝滑地融入MRI深度学习网络训练工作流
 
-本原型用**程序合成的 MRI 体数据**（一个带颅骨/脑组织/脑室/肿瘤的头部断层）启动，
-无需任何真实文件即可在浏览器里看到四视图联动，便于快速验证架构与交互。
+## 安装与运行
 
-## 运行
+### 方式一：命令行（全平台）
 
 ```bash
 cd segmate-viewer
@@ -14,32 +14,24 @@ npm install
 npm run dev
 ```
 
-打开终端给出的本地地址（默认 http://localhost:5173 ）。
+打开终端给出的本地地址（默认 http://localhost:5173 ）即可使用。
 
-## 已实现（v0）
+### 方式二：双击一键部署（Windows）
 
-- 四视图：轴位 / 矢状 / 冠状（MPR）+ 3D 立体渲染（GPU 光线投射）。
-- 三视图片**十字线联动**（CrosshairsTool）：在任一视图移动，其余视图同步定位。
-- 交互：左键十字线、右键窗宽窗位、中键平移、Ctrl+左键缩放；3D 视图左键旋转。
-- 窗宽窗位调节（所有视图）。
-- 3D 自定义 colormap（Grayscale / Hot / Jet / Viridis）与 Composite / MIP 渲染模式切换。
+仓库已附带 `install.bat`，**双击即可自动完成**：检测 Node.js（要求 18+）→ `npm install` → 启动开发服务器并自动打开 http://localhost:5173 。
 
-## 下一步（按框架里程碑推进）
+- 双击 `install.bat`（默认开发模式）
+- 或右键「在终端中打开」后运行 `install.bat build`，走生产构建 + 预览（`npm run build` + `npm run preview`）
 
-1. 真实文件读取：DICOM Series 与 NIfTI（itk-wasm + dcmjs），方向/层厚断言校验。
-2. 参数图 overlay：基础像叠加 ADC/FA/T1/T2 map，独立 colormap + 空间对齐校验。
-3. 手动勾画：2D 笔刷/多边形 + 3D 笔刷，图层管理。
-4. ROI 存储与统计：体积/强度统计，导出 NIfTI mask + CSV，IndexedDB 持久化。
+> macOS / Linux 用户可用等价的 `start.sh`：`bash start.sh`（开发）或 `bash start.sh build`（构建+预览）。
 
-## 目录
+## 主要 Feature
 
-```
-segmate-viewer/
-  src/
-    App.tsx              # 布局 + 工具栏控件
-    main.tsx             # 入口
-    styles.css
-    viewer/
-      synthetic.ts       # 程序合成 MRI 体数据
-      viewer.ts          # cornerstone3D 初始化、四视图、工具、colormap、WL/WW
-```
+- **四视图联动**：轴位 / 矢状 / 冠状（MPR）+ 3D 立体渲染，十字线跨视图同步定位。
+- **交互**：左键十字线、右键窗宽窗位、中键平移、Ctrl+左键缩放；3D 左键旋转。
+- **窗宽窗位与配色**：顶部数字输入 / 预设，Colormap 作用于 MPR；3D 独立窗宽窗位 + Composite/MIP 切换。
+- **单视图放大**：每视图右上角 `⤢` 放大，放大后变 `✕` 还原回四视图。
+- **真实文件读取**：DICOM Series 与 NIfTI 载入，朝向从文件头推导。
+- **4D 时间序列**：多期序列自动识别，MPR 滚轮切期，底部信号曲线图联动。
+- **DICOM 标签查阅 / 导出**：已载入的 DICOM 序列卡片上 hover 出「标签」按钮（NIfTI 不显示），弹窗内可搜索、看汇总/逐实例、导出 JSON/CSV 或复制。
+- **序列卡片信息**：DICOM 卡片显示 Series Description、图像尺寸、患者姓名、扫描时间。
